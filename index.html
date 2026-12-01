@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virus Wikipedia</title>
+    <link rel="stylesheet" href="media/css/reset.css">
+    <link rel="stylesheet" href="media/css/screen.css">
+    <link rel="stylesheet" href="media/css/cards.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Virus Encyclopedia</h1>
+        </header>
+        <div class="filtering">
+            <button id="optionlist">Filter by:↓</button>
+            <div id="virustype"  name="virustype">
+                <fieldset>
+                    <legend>specific malwaretypes</legend>
+                    <label><input type="checkbox" class="checkbox" value="bootsector"> Bootsectorvirus</label>
+                    <label><input type="checkbox" class="checkbox" value="file-infector"> Bestandsvirus (file infector)</label>
+                    <label><input type="checkbox" class="checkbox" value="macro"> Macrovirus</label>
+                    <label><input type="checkbox" class="checkbox" value="polymorf"> Polymorf virus</label>
+                    <label><input type="checkbox" class="checkbox" value="metamorf"> Metamorf virus</label>
+                    <label><input type="checkbox" class="checkbox" value="resident"> Resident virus</label>
+                    <label><input type="checkbox" class="checkbox" value="not-resident"> Not-resident virus</label>
+                    <label><input type="checkbox" class="checkbox" value="multipartite"> Multipartite virus</label>
+                    <label><input type="checkbox" class="checkbox" value="stealth"> Stealth virus</label>
+                    <label><input type="checkbox" class="checkbox" value="cavity"> Cavity virus (spacefiller)</label>
+                    <label><input type="checkbox" class="checkbox" value="overwrite"> Overwrite virus</label>
+                    <label><input type="checkbox" class="checkbox" value="companion"> Companion virus</label>
+                    <label><input type="checkbox" class="checkbox" value="directory"> Directory virus</label>
+                    <label><input type="checkbox" class="checkbox" value="webscripting"> Webscripting virus</label>
+                    <label><input type="checkbox" class="checkbox" value="browser-hijacker"> Browser hijacker</label>
+                    <label><input type="checkbox" class="checkbox" value="firmware"> Boot-/firmwarevirus</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>General malwaretypes</legend>
+                    <label><input type="checkbox" class="checkbox" value="worm"> Worm</label>
+                    <label><input type="checkbox" class="checkbox" value="trojan"> Trojan horse</label>
+                    <label><input type="checkbox" class="checkbox" value="ransomware"> Ransomware</label>
+                    <label><input type="checkbox" class="checkbox" value="spyware"> Spyware</label>
+                    <label><input type="checkbox" class="checkbox" value="adware"> Adware</label>
+                    <label><input type="checkbox" class="checkbox" value="rootkit"> Rootkit</label>
+                    <label><input type="checkbox" class="checkbox" value="keylogger"> Keylogger</label>
+                    <label><input type="checkbox" class="checkbox" value="botnet"> Botnet</label>
+                    <label><input type="checkbox" class="checkbox" value="logic-bomb"> Logic bomb</label>
+                    <label><input type="checkbox" class="checkbox" value="fileless"> Fileless malware</label>
+                    <label><input type="checkbox" class="checkbox" value="scareware"> Scareware</label>
+                    <label><input type="checkbox" class="checkbox" value="backdoor"> Backdoor</label>
+                    <label><input type="checkbox" class="checkbox" value="cryptojacker"> Cryptojacker</label>
+                    <label><input type="checkbox" class="checkbox" value="rat"> RAT (Remote Access Trojan)</label>
+                </fieldset>
+                <button id="apply-filter">apply</button>
+            </div>
+        </div>
+        <section class="viruses">
+            
+        </section>
+        <section class="overlay hidden" id="virus-overlay">
+            
+        </section>
+        <div id="suggest" class="closed">
+  <button id="suggest-toggle" type="button" aria-expanded="false" aria-controls="suggest-panel">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="6 15 12 9 18 15"></polyline>
+    </svg>
+    <span>Suggest & feedback</span>
+  </button>
+
+  <div id="suggest-panel" inert>
+    <div class="forms">
+
+
+      <form class="panel-form" id="virus-form">
+        <h2>Suggest a virus</h2>
+        <p class="hint">Do you know a virus thats not in here? Let me know!</p>
+
+        <input type="hidden" name="access_key" value="245ecf17-a022-49a2-a9da-6ad1f74e38c7">
+        <input type="hidden" name="subject" value="Nieuw virus voorstel">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="grid">
+          <label>Name of the virus
+            <input type="text" name="virus_naam" required>
+          </label>
+          <label>Contact info
+            <input type="text" name="contact">
+          </label>
+          <label class="wide">Short description
+            <textarea name="beschrijving" rows="3" required></textarea>
+          </label>
+          <label class="wide">Sources
+            <textarea name="links" rows="3" placeholder="https://..." required></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <span class="form-status" role="status"></span>
+          <button type="submit" class="send">Send</button>
+        </div>
+      </form>
+
+      <form class="panel-form" id="feedback-form">
+        <h2>Give feedback</h2>
+        <p class="hint">Did you find an error or have a suggestion? Let me know!</p>
+
+        <input type="hidden" name="access_key" value="245ecf17-a022-49a2-a9da-6ad1f74e38c7">
+        <input type="hidden" name="subject" value="Nieuwe feedback">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="grid">
+          <label>Subject
+            <select name="type">
+              <option value="suggestie">Suggestion</option>
+              <option value="fout">Mistake in the info?</option>
+              <option value="overig">Etc</option>
+            </select>
+          </label>
+          <label>Contact
+            <input type="text" name="contact">
+          </label>
+          <label class="wide">Message
+            <textarea name="bericht" rows="6" required></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <span class="form-status" role="status"></span>
+          <button type="submit" class="send">Send</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+    </main>
+    
+</body>
+<script type="module" src="media/js/init.js"></script>
+<script type="module" src="media/js/footer.js"></script>
+</html>
